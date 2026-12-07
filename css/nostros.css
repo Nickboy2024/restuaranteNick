@@ -1,0 +1,562 @@
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', system-ui, sans-serif;
+    background: #0f0f0f;
+    color: #f5f5f5;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    background: #0f0f0f;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.5) 50%, transparent);
+}
+
+.brand-name {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Oswald', system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #f0f0f0;
+    white-space: nowrap;
+}
+
+.brand-name span {
+    color: #c41e3a;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #f0f0f0;
+    font-family: 'Oswald', system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    transition: color 0.2s ease;
+}
+
+nav a:hover,
+nav a.active {
+    color: #c41e3a;
+}
+
+.header-logo {
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #c41e3a;
+}
+
+.boton-menu {
+    display: none;
+    width: 42px;
+    height: 42px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    z-index: 200;
+}
+
+.boton-menu span {
+    display: block;
+    width: 24px;
+    height: 3px;
+    background-color: #c41e3a;
+    border-radius: 6px;
+    transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+.nosotros-page {
+    padding: 36px 16px 60px;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.main-title {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.main-title h1 {
+    font-family: 'Oswald', system-ui, sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #f0f0f0;
+    display: inline-block;
+    padding: 8px 22px;
+    border: 2px solid rgba(201, 162, 39, 0.5);
+    border-radius: 50px;
+}
+
+.main-title h1 span {
+    color: #c41e3a;
+}
+
+.wave-line {
+    height: 24px;
+    margin: 18px auto;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40'%3E%3Cpath d='M0,20 Q150,0 300,20 T600,20 T900,20 T1200,20' fill='none' stroke='%23c9a227' stroke-width='2' opacity='0.4'/%3E%3C/svg%3E") center/cover no-repeat;
+}
+
+.mv-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin: 28px 0;
+}
+
+.mv-card {
+    background: #1c1c1c;
+    border: 1px solid rgba(201, 162, 39, 0.25);
+    border-radius: 12px;
+    padding: 22px 18px;
+    text-align: center;
+}
+
+.mv-card h3 {
+    font-family: 'Oswald', system-ui, sans-serif;
+    font-size: 18px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #c9a227;
+    margin-bottom: 10px;
+}
+
+.mv-card p {
+    font-size: 13px;
+    line-height: 1.65;
+    color: #ccc;
+}
+
+.mascota-circle {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: #1c1c1c;
+    border: 3px solid rgba(201, 162, 39, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 6px;
+    margin: 0 auto;
+}
+
+.mascota-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.valores-section {
+    text-align: center;
+    margin: 36px 0;
+}
+
+.valores-section h3 {
+    font-family: 'Oswald', system-ui, sans-serif;
+    font-size: 20px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #c9a227;
+    margin-bottom: 18px;
+}
+
+.valores-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.valor-item {
+    background: #1c1c1c;
+    border: 1px solid rgba(201, 162, 39, 0.3);
+    border-radius: 40px;
+    padding: 8px 18px;
+    font-size: 13px;
+    color: #ddd;
+}
+
+.historia-section {
+    margin-top: 40px;
+}
+
+.historia-section h2,
+.org-section h2 {
+    font-family: 'Oswald', system-ui, sans-serif;
+    font-size: 24px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 12px;
+    color: #f0f0f0;
+}
+
+.historia-section h2 span,
+.org-section h2 span {
+    color: #c41e3a;
+}
+
+.timeline {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+.timeline-logo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid rgba(201, 162, 39, 0.4);
+    margin: 0 auto;
+}
+
+.timeline-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.timeline-content {
+    position: relative;
+    padding-left: 20px;
+    border-left: 2px solid rgba(201, 162, 39, 0.3);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 28px;
+    padding-left: 18px;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -28px;
+    top: 5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #c9a227;
+}
+
+.timeline-item .year {
+    font-family: 'Oswald', system-ui, sans-serif;
+    font-size: 16px;
+    letter-spacing: 1px;
+    color: #c41e3a;
+    margin-bottom: 5px;
+}
+
+.timeline-item p {
+    font-size: 13px;
+    line-height: 1.65;
+    color: #ccc;
+}
+
+/* ========== ORGANIGRAMA CONECTORES ORTOGONALES ========== */
+.org-section {
+    margin-top: 50px;
+    padding-bottom: 50px;
+}
+
+.org-hint {
+    text-align: center;
+    color: #999;
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+.org-diagram {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #111315;
+    border: 1px solid rgba(201, 162, 39, 0.25);
+    border-radius: 16px;
+    padding: 36px 20px 44px;
+    overflow-x: auto;
+}
+
+.org-top-node {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding-bottom: 34px;
+}
+
+.org-top-node::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2.5px;
+    height: 34px;
+    background: #c41e3a;
+}
+
+.org-branches {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(175px, 1fr));
+    gap: 28px;
+    width: 100%;
+    max-width: 820px;
+    padding-top: 28px;
+}
+
+/* Línea horizontal superior que une las 3 ramas */
+.org-branches::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: calc(100% / 6);
+    right: calc(100% / 6);
+    height: 2.5px;
+    background: #c41e3a;
+}
+
+.org-branch {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Línea vertical que baja desde la barra horizontal hacia el jefe de rama */
+.org-branch::before {
+    content: '';
+    position: absolute;
+    top: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2.5px;
+    height: 28px;
+    background: #c41e3a;
+}
+
+/* Columna de subordinados conectados en escalera ortogonal */
+.org-children-stack {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding-left: 24px;
+    padding-top: 22px;
+    margin-left: 24px;
+}
+
+/* Línea vertical principal de la rama hacia abajo */
+.org-children-stack::before {
+    content: '';
+    position: absolute;
+    top: -22px;
+    left: 0;
+    width: 2.5px;
+    height: calc(100% - 34px);
+    background: #c41e3a;
+}
+
+.org-children-stack .org-node {
+    position: relative;
+}
+
+/* Línea horizontal que conecta la línea vertical con cada tarjeta */
+.org-children-stack .org-node::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -24px;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 2.5px;
+    background: #c9a227;
+}
+
+.org-node {
+    width: 152px;
+    background: #151719;
+    border: 1.5px solid #c41e3a;
+    border-radius: 12px;
+    padding: 12px 10px 10px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.org-node:hover {
+    transform: translateY(-3px);
+    border-color: #c9a227;
+}
+
+.org-node.ceo {
+    width: 170px;
+    border: 2px solid #c9a227;
+    background: #191516;
+}
+
+.org-corner {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    font-size: 10px;
+    color: #c9a227;
+    opacity: 0.75;
+}
+
+.org-pic {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #c9a227;
+    margin: 0 auto 8px;
+    background: #1f1f1f;
+}
+
+.org-pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+}
+
+.org-node.ceo .org-pic {
+    width: 68px;
+    height: 68px;
+    border-color: #c41e3a;
+}
+
+.org-who {
+    font-family: 'Oswald', system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #f5f5f5;
+    line-height: 1.25;
+    margin-bottom: 6px;
+    min-height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.org-role-pill {
+    display: inline-block;
+    background: #c41e3a;
+    color: #ffffff;
+    font-family: 'Oswald', system-ui, sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 12px;
+    letter-spacing: 0.4px;
+}
+
+@media (max-width: 768px) {
+    .boton-menu {
+        display: flex;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #141414;
+        padding: 14px 16px;
+        border-bottom: 1px solid rgba(201, 162, 39, 0.3);
+    }
+
+    nav.menu-abierto {
+        display: block;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .org-branches {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .org-branches::before {
+        display: none;
+    }
+}
+
+@media (min-width: 769px) {
+    header { padding: 10px 30px; }
+    .brand-name { font-size: 22px; letter-spacing: 2px; }
+    nav ul { gap: 28px; }
+    nav a { font-size: 15px; padding: 6px 14px; }
+    .header-logo { height: 48px; width: 48px; }
+    .nosotros-page { padding: 50px 20px 80px; }
+    .main-title h1 { font-size: 36px; padding: 10px 36px; }
+    .mv-grid { grid-template-columns: 1fr auto 1fr; gap: 28px; align-items: center; }
+    .mascota-circle { width: 160px; height: 160px; margin: 0; }
+    .mv-card { padding: 28px 22px; }
+    .mv-card h3 { font-size: 20px; }
+    .mv-card p { font-size: 14px; }
+    .valores-section h3 { font-size: 22px; }
+    .valor-item { font-size: 14px; padding: 10px 24px; }
+    .historia-section h2, .org-section h2 { font-size: 28px; }
+    .timeline { grid-template-columns: 160px 1fr; gap: 36px; }
+    .timeline-logo { width: 140px; height: 140px; margin: 0; }
+    .timeline-content { padding-left: 28px; }
+    .timeline-item { padding-left: 22px; margin-bottom: 36px; }
+    .timeline-item::before { left: -36px; width: 12px; height: 12px; }
+    .timeline-item .year { font-size: 18px; }
+    .timeline-item p { font-size: 14px; }
+}

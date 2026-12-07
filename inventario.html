@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel Administrativo | El Sabor Chingón</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/inventario.css">
+<style>
+  .panel-shell{display:flex;min-height:calc(100vh - 62px)}
+  .sidebar-nav{width:230px;flex-shrink:0;background:#121212;border-right:1px solid #262626;padding:18px 12px;display:flex;flex-direction:column;gap:6px;position:sticky;top:62px;height:calc(100vh - 62px);overflow-y:auto}
+  .sidebar-brand{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:#c9a227;padding:4px 10px 12px;border-bottom:1px solid #222;margin-bottom:6px}
+  .nav-opt{width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;border:1px solid transparent;background:transparent;color:#ccc;font-family:'Poppins',sans-serif;font-size:13px;font-weight:500;text-align:left;cursor:pointer;transition:all .2s}
+  .nav-opt:hover{background:#1b1b1b;color:#fff;border-color:#2d2d2d}
+  .nav-opt.active{background:rgba(196,30,58,.18);color:#fff;border-color:#c41e3a;font-weight:600}
+  .sidebar-footer{margin-top:auto;padding-top:14px;border-top:1px solid #222;font-size:12px;color:#888;padding-left:10px}
+  .sidebar-footer a{color:#c41e3a;text-decoration:none;display:inline-block;margin-top:6px;font-weight:600}
+
+  .panel-main{flex:1;padding:24px 20px 60px;max-width:1240px;margin:0 auto;width:100%}
+  .view-panel{display:none}
+  .view-panel.active{display:block}
+
+  .plat-sub{display:block;font-size:11px;color:#999;margin-top:2px;line-height:1.3}
+  .plat-cat{display:inline-block;font-size:10px;text-transform:uppercase;letter-spacing:.4px;padding:2px 6px;border-radius:4px;background:#242424;color:#ddd;margin-right:6px}
+  .badge-disp{font-size:11px;font-weight:600;padding:3px 7px;border-radius:4px;display:inline-block}
+  .badge-ok{background:rgba(46,204,113,.15);color:#2ecc71;border:1px solid rgba(46,204,113,.35)}
+  .badge-no{background:rgba(231,76,60,.15);color:#e74c3c;border:1px solid rgba(231,76,60,.35)}
+  .badge-prog{background:rgba(201,162,39,.16);color:#e2be4b;border:1px solid rgba(201,162,39,.4)}
+  .badge-done{background:rgba(46,204,113,.16);color:#2ecc71;border:1px solid rgba(46,204,113,.4)}
+
+  .trace-box{background:#181818;border:1px solid #2c2c2c;border-radius:10px;padding:16px;margin-bottom:18px}
+  .trace-box h3{font-family:'Oswald',sans-serif;font-size:15px;color:#fff;margin-bottom:6px;letter-spacing:.5px}
+  .trace-box p{font-size:12px;color:#9a9a9a;margin-bottom:12px}
+  .trace-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .trace-row input,.trace-row select{flex:1;min-width:180px;background:#101010;border:1px solid #333;color:#f5f5f5;padding:9px 12px;border-radius:7px;font-size:13px}
+  .btn-sec{background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:7px;padding:8px 14px;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.6px;text-transform:uppercase;cursor:pointer}
+  .btn-sec:hover{border-color:#c9a227;color:#fff}
+  .info-banner{background:#17191c;border-left:3px solid #c9a227;padding:10px 14px;border-radius:6px;font-size:12px;color:#ccc;margin-bottom:14px}
+
+  .traza-foto-box{width:100%;margin-top:12px;background:#111111;border:1px dashed #383838;border-radius:10px;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:145px}
+  .traza-foto-preview{max-height:130px;max-width:220px;border-radius:8px;object-fit:cover;display:none;border:1px solid rgba(201,162,39,.4)}
+  .traza-foto-sin{font-size:12px;color:#888}
+  .traza-foto-nota{font-size:11px;color:#888;text-align:center;max-width:560px}
+  .traza-thumb{width:46px;height:46px;border-radius:6px;object-fit:cover;border:1px solid rgba(201,162,39,.35);display:block}
+
+  @media(max-width:820px){
+    .panel-shell{flex-direction:column}
+    .sidebar-nav{width:100%;height:auto;position:static;border-right:none;border-bottom:1px solid #262626;flex-direction:row;flex-wrap:wrap;gap:6px;padding:10px}
+    .sidebar-brand,.sidebar-footer{display:none}
+    .nav-opt{width:auto;padding:8px 12px;font-size:12px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="nostros2.html">Nosotros</a></li>
+      <li><a href="login.html" class="active">Login</a></li>
+    </ul>
+  </nav>
+  <div class="brand-name">El Sabor <span>Chingón</span></div>
+  <a href="index.html"><img src="img/7ZsC9.jpg" alt="Logo" class="header-logo" width="40" height="40"></a>
+</header>
+
+<div class="panel-shell">
+  <aside class="sidebar-nav" aria-label="Menú administrativo">
+    <div class="sidebar-brand">El Sabor Chingón · Panel</div>
+    <button type="button" class="nav-opt active" data-view="view-inicio">🏠 Inicio</button>
+    <button type="button" class="nav-opt" data-view="view-inventario">📦 Inventario</button>
+    <button type="button" class="nav-opt" data-view="view-proveedores">🚚 Proveedores</button>
+    <button type="button" class="nav-opt" data-view="view-clientes">👥 Clientes y Puntos</button>
+    <button type="button" class="nav-opt" data-view="view-citas">📅 Reservaciones</button>
+    <button type="button" class="nav-opt" data-view="view-servicios">🌮 Catálogo Menú</button>
+    <button type="button" class="nav-opt" data-view="view-empleados">🧑‍🍳 Empleados</button>
+    <button type="button" class="nav-opt" data-view="view-historial">📊 Historial</button>
+    <button type="button" class="nav-opt" data-view="view-cron">⏱️ Cron Job</button>
+    <button type="button" class="nav-opt" data-view="view-trazabilidad">🔍 Trazabilidad</button>
+
+    <div class="sidebar-footer">
+      <div>Sesión: <strong>admin</strong></div>
+      <a href="login.html">Cerrar sesión</a>
+    </div>
+  </aside>
+
+  <main class="panel-main">
+    <!-- VISTA INICIO -->
+    <section class="view-panel active" id="view-inicio">
+      <div class="admin-bar">
+        <div class="user-box">
+          <div class="label">Usuario</div>
+          <div class="name">admin</div>
+          <a href="login.html">Cerrar sesión</a>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn-user" data-modal="modal-usuario">+ Agregar usuario</button>
+          <button type="button" class="btn-nuevo" data-modal="modal-empleado">+ Agregar empleado</button>
+          <button type="button" class="btn-nuevo" onclick="ejecutarCronJobReservas(true); renderTodo();">▶ Ejecutar Cierre Cron Job</button>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-head">
+          <h2>Usuarios del Sistema</h2>
+          <button type="button" class="btn-user" data-modal="modal-usuario">+ Agregar usuario</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Usuario</th><th>Nombre</th><th>Rol</th><th>Correo</th><th>Privacidad</th><th>Activo</th><th>Acciones</th></tr>
+          </thead>
+          <tbody id="tbody-usuarios"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VISTA INVENTARIO -->
+    <section class="view-panel" id="view-inventario">
+      <div class="section-card">
+        <div class="section-head">
+          <h2>Inventario de Insumos</h2>
+          <button type="button" class="btn-nuevo" data-modal="modal-inventario">+ Nuevo Insumo</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th>ID</th><th>SKU</th><th>Nombre</th><th>Categoría</th><th>Unidad</th><th>Stock</th><th>Mínimo</th><th>Precio</th><th>Ubicación</th><th>Proveedor</th><th>Acciones</th></tr>
+          </thead>
+          <tbody id="tbody-inventario">
+            <tr><td>1</td><td>TRT-001</td><td>Tortillas de maíz</td><td>Abarrotes</td><td>kg</td><td class="stock">25</td><td>10</td><td>$28.00</td><td>Estante A1</td><td>Abarrotes La Esquina</td><td><div class="acciones"><button type="button" class="btn-act inc">+</button><button type="button" class="btn-act dec">−</button><button type="button" class="btn-act off">⊘</button></div></td></tr>
+            <tr><td>2</td><td>CRN-014</td><td>Carne al pastor</td><td>Carnes</td><td>kg</td><td class="stock">8.5</td><td>5</td><td>$145.00</td><td>Cámara fría</td><td>Carnes El Norteño</td><td><div class="acciones"><button type="button" class="btn-act inc">+</button><button type="button" class="btn-act dec">−</button><button type="button" class="btn-act off">⊘</button></div></td></tr>
+            <tr><td>3</td><td>ESP-007</td><td>Chile guajillo</td><td>Especias</td><td>kg</td><td class="stock">1.2</td><td>2</td><td>$90.00</td><td>Estante B3</td><td>Abarrotes La Esquina</td><td><div class="acciones"><button type="button" class="btn-act inc">+</button><button type="button" class="btn-act dec">−</button><button type="button" class="btn-act off">⊘</button></div></td></tr>
+            <tr><td>4</td><td>VRD-022</td><td>Aguacate</td><td>Verduras</td><td>kg</td><td class="stock">12</td><td>3</td><td>$55.00</td><td>Cuarto frío</td><td>Verduras Frescas SA</td><td><div class="acciones"><button type="button" class="btn-act inc">+</button><button type="button" class="btn-act dec">−</button><button type="button" class="btn-act off">⊘</button></div></td></tr>
+            <tr><td>5</td><td>LAC-003</td><td>Crema mexicana</td><td>Lácteos</td><td>L</td><td class="stock">6</td><td>4</td><td>$42.00</td><td>Refrigerador 1</td><td>Lácteos del Valle</td><td><div class="acciones"><button type="button" class="btn-act inc">+</button><button type="button" class="btn-act dec">−</button><button type="button" class="btn-act off">⊘</button></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VISTA PROVEEDORES -->
+    <section class="view-panel" id="view-proveedores">
+      <div class="section-card">
+        <div class="section-head">
+          <h2>Proveedores</h2>
+          <button type="button" class="btn-nuevo" data-modal="modal-proveedores">+ Nuevo Proveedor</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Nombre</th><th>RFC</th><th>Contacto</th><th>Teléfono</th><th>Correo</th><th>Dirección</th><th>Ciudad</th><th>Días crédito</th><th>Activo</th><th>Acciones</th></tr>
+          </thead>
+          <tbody id="tbody-proveedores">
+            <tr><td>1</td><td>Carnes El Norteño</td><td>CEN850101XXX</td><td>José Ramírez</td><td>55 1111 2222</td><td>ventas@elnorteno.mx</td><td>Central de Abastos #12</td><td>CDMX</td><td>15</td><td>Sí</td><td><div class="acciones"><button type="button" class="btn-act edit">✎</button><button type="button" class="btn-act del">🗑</button></div></td></tr>
+            <tr><td>2</td><td>Abarrotes La Esquina</td><td>ALE900215XXX</td><td>María López</td><td>55 3333 4444</td><td>pedido@laesquina.mx</td><td>Calle Juárez 45</td><td>CDMX</td><td>7</td><td>Sí</td><td><div class="acciones"><button type="button" class="btn-act edit">✎</button><button type="button" class="btn-act del">🗑</button></div></td></tr>
+            <tr><td>3</td><td>Verduras Frescas SA</td><td>VFS780330XXX</td><td>Pedro Sánchez</td><td>55 5555 6666</td><td>contacto@verduras.mx</td><td>Mercado de Jamaica</td><td>CDMX</td><td>0</td><td>Sí</td><td><div class="acciones"><button type="button" class="btn-act edit">✎</button><button type="button" class="btn-act del">🗑</button></div></td></tr>
+            <tr><td>4</td><td>Lácteos del Valle</td><td>LDV920410XXX</td><td>Ana Torres</td><td>55 7777 8888</td><td>ventas@lacteosvalle.mx</td><td>Av. Industria 88</td><td>Toluca</td><td>15</td><td>Sí</td><td><div class="acciones"><button type="button" class="btn-act edit">✎</button><button type="button" class="btn-act del">🗑</button></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VISTA CLIENTES Y PUNTOS -->
+    <section class="view-panel" id="view-clientes">
+      <div class="section-card">
+        <div class="section-head">
+          <h2>Clientes y Carnet de Puntos</h2>
+          <button type="button" class="btn-nuevo" onclick="renderHistorialPuntos()">Actualizar Carnet</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Usuario / Cliente</th><th>Nombre</th><th>Puntos Acumulados</th><th>Última Visita / Actividad</th><th>Estado del Carnet</th></tr>
+          </thead>
+          <tbody id="tbody-historial"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VISTA RESERVACIONES -->
+    <section class="view-panel" id="view-citas">
+      <div class="section-card">
+        <div class="section-head">
+          <h2>Reservaciones</h2>
+          <button type="button" class="btn-nuevo" onclick="ejecutarCronJobReservas(false); renderReservasAdmin();">Verificar y Actualizar</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Cliente</th><th>Nombre</th><th>Teléfono</th><th>Fecha</th><th>Hora</th><th>Personas</th><th>Estado</th><th>Acciones</th></tr>
+          </thead>
+          <tbody id="tbody-reservas-admin"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VISTA CATÁLOGO PLATILLOS -->
+    <section class="view-panel" id="view-servicios">
+      <div class="section-card">
+        <div class="section-head">
+          <h2>Catálogo de Platillos (Menú)</h2>
+          <button type="button" class="btn-nuevo" data-modal="modal-platillo">+ Nuevo Platillo</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Código</th><th>Platillo y Porción</th><th>Precio</th><th>Estado</th><th>Acciones</th></tr>
+          </thead>
+          <tbody id="tbody-platillos"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VISTA EMPLEADOS -->
+    <section class="view-panel" id="view-empleados">
+      <div class="section-card">
+        <div class="section-head">
+          <h2>Empleados (Personal)</h2>
+          <button type="button" class="btn-nuevo" data-modal="modal-empleado">+ Nuevo Empleado</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Nombre</th><th>Puesto</th><th>Teléfono</th><th>Correo</th><th>Carnet / Puntos</th><th>Acciones</th></tr>
+          </thead>
+          <tbody id="tbody-empleados"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VISTA HISTORIAL -->
+    <section class="view-panel" id="view-historial">
+      <div class="section-card">
+        <div class="section-head">
+          <h2>Historial General de Movimientos y Cierres</h2>
+          <button type="button" class="btn-sec" onclick="exportarCSV('cron')">⬇ Exportar CSV</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Fecha / Hora</th><th>Módulo</th><th>Detalle</th><th>Responsable</th><th>Estado</th></tr>
+          </thead>
+          <tbody id="tbody-historial-general"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VISTA CRON JOB -->
+    <section class="view-panel" id="view-cron">
+      <div class="section-card">
+        <div class="section-head">
+          <h2>Cron Job · Cierre Diario y Recordatorios</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-nuevo" onclick="ejecutarCronJobReservas(true); renderTodo();">▶ Ejecutar Cierre Ahora</button>
+            <button type="button" class="btn-sec" onclick="exportarCSV('cron')">⬇ Exportar CSV</button>
+          </div>
+        </div>
+
+        <div class="info-banner">
+          Los recordatorios de reservaciones se preparan en cada cierre diario de las <strong>7:00 PM</strong> para las reservaciones del día siguiente y se expiran automáticamente las reservas vencidas.
+        </div>
+
+        <div class="trace-box">
+          <h3>Recordatorios Programados para el Día Siguiente</h3>
+          <p>Listado de reservaciones activas próximas a notificar en el cierre de las 7:00 PM.</p>
+          <div class="trace-row">
+            <input type="text" id="filtro-recordatorios" placeholder="Buscar por cliente, teléfono o fecha..." oninput="renderRecordatoriosCron()">
+          </div>
+          <div style="margin-top:12px;overflow-x:auto;">
+            <table>
+              <thead>
+                <tr><th>Fecha</th><th>Hora</th><th>Cliente</th><th>Teléfono</th><th>Personas</th><th>Estado</th></tr>
+              </thead>
+              <tbody id="tbody-cron-recordatorios"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="trace-box">
+          <h3>Registro de Cierres Diarios</h3>
+          <p>Historial de ejecuciones programadas y manuales del Cron Job.</p>
+          <div class="trace-row">
+            <input type="text" id="filtro-cierres" placeholder="Buscar en registro de cierres..." oninput="renderCierresCron()">
+          </div>
+          <div style="margin-top:12px;overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Día</th><th>Ejecución</th><th>Origen</th><th>Reservas</th><th>Activas</th><th>Canceladas</th><th>Puntos</th><th>Recordatorios</th><th>Resultado</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-cron-cierres"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA TRAZABILIDAD -->
+    <section class="view-panel" id="view-trazabilidad">
+      <div class="section-card">
+        <div class="section-head">
+          <h2>Trazabilidad Integral de Productos e Insumos</h2>
+          <button type="button" class="btn-sec" onclick="exportarCSV('trazabilidad')">⬇ Exportar CSV</button>
+        </div>
+        <p style="font-size:12px;color:#999;margin-bottom:14px;">
+          Sigue cada movimiento de un producto o insumo desde que llega con el <strong>proveedor</strong>, quién lo movió, <strong>qué empleado lo vendió</strong> y a <strong>qué cliente</strong> llegó —consulta de ida y vuelta sin borrar el historial.
+        </p>
+
+        <div class="trace-box">
+          <h3>Registrar Movimiento o Venta Real de un Producto</h3>
+          <p>Registra el recorrido de un producto real: proveedor de origen, quién lo movió, qué empleado lo vendió, a qué cliente fue y su foto.</p>
+          <form id="form-traza-mov" class="trace-row">
+            <input type="text" id="traza-producto" required placeholder="Producto / Insumo (ej. Tacos al pastor · Lote L2411-A)">
+            <select id="traza-proveedor" required>
+              <option value="">Proveedor de origen</option>
+              <option value="Carnes El Norteño">Carnes El Norteño</option>
+              <option value="Abarrotes La Esquina">Abarrotes La Esquina</option>
+              <option value="Verduras Frescas SA">Verduras Frescas SA</option>
+              <option value="Lácteos del Valle">Lácteos del Valle</option>
+            </select>
+            <input type="text" id="traza-movio" required placeholder="Quién lo movió (ej. Marcos Arif)">
+            <input type="text" id="traza-vendedor" required placeholder="Empleado que lo vendió (ej. Luis Joaquin)">
+            <input type="text" id="traza-cliente" required placeholder="Cliente final (ej. Carlos Alberto Mendoza)">
+            <select id="traza-etapa">
+              <option value="Venta a Cliente">Venta a Cliente</option>
+              <option value="Recepción Proveedor">Recepción Proveedor</option>
+              <option value="Traslado a Cocina">Traslado a Cocina</option>
+              <option value="Entrega a Cliente">Entrega a Cliente</option>
+            </select>
+
+            <div class="traza-foto-box">
+              <img id="traza-foto-preview" class="traza-foto-preview" alt="Vista previa del platillo">
+              <div id="traza-foto-sin" class="traza-foto-sin">Sin foto</div>
+              <input type="file" id="traza-foto-input" accept="image/jpeg,image/png" style="display:none;">
+              <button type="button" class="btn-sec" onclick="document.getElementById('traza-foto-input').click()">Elegir foto</button>
+              <div class="traza-foto-nota">JPG o PNG. La foto se reduce automáticamente para que pese poco y solo la ven el administrador y el cliente dueño del registro.</div>
+            </div>
+
+            <button type="submit" class="btn-nuevo" style="width:100%;margin-top:6px;">+ Registrar Paso</button>
+          </form>
+        </div>
+
+        <div class="trace-box">
+          <h3>Consulta de Ida y Vuelta (Sin Borrar Historial)</h3>
+          <p>Filtra o alterna el sentido de ida (Proveedor → Cliente) y vuelta (Cliente / Venta → Proveedor) sin borrar ningún registro del historial.</p>
+          <div class="trace-row">
+            <input type="text" id="traza-filtro" placeholder="Buscar por producto, proveedor, quien movió, empleado vendedor o cliente..." oninput="renderTrazabilidad()">
+            <button type="button" class="btn-sec" id="btn-direccion-traza" onclick="alternarDireccionTraza()">⇄ Sentido: Ida (Proveedor → Cliente)</button>
+            <button type="button" class="btn-sec" onclick="document.getElementById('traza-filtro').value=''; renderTrazabilidad();">Ver todo el historial</button>
+          </div>
+
+          <div style="margin-top:14px;overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Paso / Fecha</th>
+                  <th>Foto</th>
+                  <th>Producto / Lote</th>
+                  <th>Etapa</th>
+                  <th>Proveedor (Origen)</th>
+                  <th>Quién lo Movió</th>
+                  <th>Empleado que Vendió</th>
+                  <th>Cliente (Destino)</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-traza-cadena"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- MODALES -->
+<div class="modal-overlay" id="modal-empleado">
+  <div class="modal">
+    <div class="modal-header"><h3>Alta de <span>Empleado</span></h3><button type="button" class="modal-close" data-close>&times;</button></div>
+    <form id="form-empleado">
+      <div class="modal-body"><div class="form-grid">
+        <div class="form-row"><label>Nombre completo</label><input name="nombre" required placeholder="ej. Carlos Pérez"></div>
+        <div class="form-row"><label>Puesto</label><input name="puesto" required placeholder="ej. Cocinero / Mesero"></div>
+        <div class="form-row"><label>Teléfono</label><input name="telefono" required placeholder="55 0000 0000"></div>
+        <div class="form-row"><label>Correo</label><input name="correo" type="email" required></div>
+        <div class="form-row"><label>Puntos / Carnet Inicial</label><input name="puntos" type="number" value="100"></div>
+      </div></div>
+      <div class="modal-footer"><button type="button" class="btn-cancel" data-close>Cancelar</button><button type="submit" class="btn-save">Guardar Empleado</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-editar-empleado">
+  <div class="modal">
+    <div class="modal-header"><h3>Modificar <span>Empleado</span></h3><button type="button" class="modal-close" data-close>&times;</button></div>
+    <form id="form-editar-empleado">
+      <input type="hidden" name="emp_id" id="edit-emp-id">
+      <div class="modal-body"><div class="form-grid">
+        <div class="form-row"><label>Nombre completo</label><input name="nombre" id="edit-emp-nombre" required></div>
+        <div class="form-row"><label>Puesto</label><input name="puesto" id="edit-emp-puesto" required></div>
+        <div class="form-row"><label>Teléfono</label><input name="telefono" id="edit-emp-telefono" required></div>
+        <div class="form-row"><label>Correo</label><input name="correo" id="edit-emp-correo" type="email" required></div>
+        <div class="form-row"><label>Puntos / Carnet</label><input name="puntos" id="edit-emp-puntos" type="number"></div>
+      </div></div>
+      <div class="modal-footer"><button type="button" class="btn-cancel" data-close>Cancelar</button><button type="submit" class="btn-save">Guardar Cambios</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-platillo">
+  <div class="modal">
+    <div class="modal-header"><h3>Nuevo <span>Platillo</span></h3><button type="button" class="modal-close" data-close>&times;</button></div>
+    <form id="form-platillo">
+      <div class="modal-body"><div class="form-grid">
+        <div class="form-row"><label>Código SKU</label><input name="codigo" required placeholder="ej. TAC-001"></div>
+        <div class="form-row"><label>Nombre del platillo</label><input name="nombre" required placeholder="ej. Tacos al Pastor"></div>
+        <div class="form-row"><label>Categoría</label><select name="categoria" required><option value="">Seleccionar</option><option>Tacos</option><option>Especialidades</option><option>Antojitos</option><option>Sopas y Caldos</option><option>Bebidas y Postres</option></select></div>
+        <div class="form-row"><label>Precio</label><input name="precio" type="number" step="0.01" value="0" required></div>
+        <div class="form-row" style="grid-column:1/-1"><label>Descripción y Porción</label><input name="descripcion" required placeholder="Carne al pastor 250g, piña, cilantro y cebolla"></div>
+        <div class="form-row"><label>Disponibilidad</label><select name="estado"><option>Disponible</option><option>Agotado</option></select></div>
+      </div></div>
+      <div class="modal-footer"><button type="button" class="btn-cancel" data-close>Cancelar</button><button type="submit" class="btn-save">Guardar Platillo</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-editar-platillo">
+  <div class="modal">
+    <div class="modal-header"><h3>Modificar <span>Platillo</span></h3><button type="button" class="modal-close" data-close>&times;</button></div>
+    <form id="form-editar-platillo">
+      <input type="hidden" name="codigo_orig" id="edit-plat-codigo-orig">
+      <div class="modal-body"><div class="form-grid">
+        <div class="form-row"><label>Código SKU</label><input name="codigo" id="edit-plat-codigo" required></div>
+        <div class="form-row"><label>Nombre del platillo</label><input name="nombre" id="edit-plat-nombre" required></div>
+        <div class="form-row"><label>Categoría</label><select name="categoria" id="edit-plat-categoria" required><option value="">Seleccionar</option><option>Tacos</option><option>Especialidades</option><option>Antojitos</option><option>Sopas y Caldos</option><option>Bebidas y Postres</option></select></div>
+        <div class="form-row"><label>Precio</label><input name="precio" id="edit-plat-precio" type="number" step="0.01" required></div>
+        <div class="form-row" style="grid-column:1/-1"><label>Descripción y Porción</label><input name="descripcion" id="edit-plat-descripcion" required></div>
+        <div class="form-row"><label>Disponibilidad</label><select name="estado" id="edit-plat-estado"><option>Disponible</option><option>Agotado</option></select></div>
+      </div></div>
+      <div class="modal-footer"><button type="button" class="btn-cancel" data-close>Cancelar</button><button type="submit" class="btn-save">Guardar Cambios</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-inventario">
+  <div class="modal">
+    <div class="modal-header"><h3>Nuevo <span>artículo</span></h3><button type="button" class="modal-close" data-close>&times;</button></div>
+    <form id="form-inventario">
+      <div class="modal-body"><div class="form-grid">
+        <div class="form-row"><label>SKU</label><input name="sku" required></div>
+        <div class="form-row"><label>Nombre</label><input name="nombre" required></div>
+        <div class="form-row"><label>Categoría</label><select name="categoria" required><option value="">Seleccionar</option><option>Abarrotes</option><option>Carnes</option><option>Verduras</option><option>Lácteos</option><option>Especias</option></select></div>
+        <div class="form-row"><label>Unidad</label><input name="unidad" required placeholder="kg / L / pza"></div>
+        <div class="form-row"><label>Stock</label><input name="stock" type="number" step="0.1" value="0" required></div>
+        <div class="form-row"><label>Mínimo</label><input name="minimo" type="number" step="0.1" value="0" required></div>
+        <div class="form-row"><label>Precio</label><input name="precio" type="number" step="0.01" value="0" required></div>
+        <div class="form-row"><label>Ubicación</label><input name="ubicacion"></div>
+        <div class="form-row"><label>Proveedor</label><input name="proveedor"></div>
+      </div></div>
+      <div class="modal-footer"><button type="button" class="btn-cancel" data-close>Cancelar</button><button type="submit" class="btn-save">Guardar</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-proveedores">
+  <div class="modal">
+    <div class="modal-header"><h3>Nuevo <span>Proveedor</span></h3><button type="button" class="modal-close" data-close>&times;</button></div>
+    <form id="form-proveedores">
+      <div class="modal-body"><div class="form-grid">
+        <div class="form-row"><label>Nombre</label><input name="nombre" required></div>
+        <div class="form-row"><label>RFC</label><input name="rfc"></div>
+        <div class="form-row"><label>Contacto</label><input name="contacto"></div>
+        <div class="form-row"><label>Teléfono</label><input name="telefono"></div>
+        <div class="form-row"><label>Correo</label><input name="correo" type="email"></div>
+        <div class="form-row"><label>Dirección</label><input name="direccion"></div>
+        <div class="form-row"><label>Ciudad</label><input name="ciudad"></div>
+        <div class="form-row"><label>Días crédito</label><input name="dias" type="number" value="0"></div>
+        <div class="form-row"><label>Activo</label><select name="activo"><option>Sí</option><option>No</option></select></div>
+      </div></div>
+      <div class="modal-footer"><button type="button" class="btn-cancel" data-close>Cancelar</button><button type="submit" class="btn-save">Guardar</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-usuario">
+  <div class="modal">
+    <div class="modal-header"><h3>Agregar <span>Usuario</span></h3><button type="button" class="modal-close" data-close>&times;</button></div>
+    <form id="form-usuario">
+      <div class="modal-body"><div class="form-grid">
+        <div class="form-row"><label>Usuario</label><input name="usuario" required></div>
+        <div class="form-row"><label>Nombre</label><input name="nombre" required></div>
+        <div class="form-row"><label>Contraseña</label><input name="password" type="password" required></div>
+        <div class="form-row"><label>Rol</label><select name="rol"><option value="cliente">Cliente</option><option value="admin">Admin</option></select></div>
+        <div class="form-row"><label>Correo</label><input name="correo" type="email"></div>
+      </div></div>
+      <div class="modal-footer"><button type="button" class="btn-cancel" data-close>Cancelar</button><button type="submit" class="btn-save">Guardar</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-editar-usuario">
+  <div class="modal">
+    <div class="modal-header"><h3>Modificar <span>Usuario</span></h3><button type="button" class="modal-close" data-close>&times;</button></div>
+    <form id="form-editar-usuario">
+      <input type="hidden" id="edit-usuario-orig">
+      <div class="modal-body"><div class="form-grid">
+        <div class="form-row"><label>Usuario</label><input id="edit-usuario" required></div>
+        <div class="form-row"><label>Nombre</label><input id="edit-nombre" required></div>
+        <div class="form-row"><label>Nueva contraseña (opcional)</label><input id="edit-password" type="password"></div>
+        <div class="form-row"><label>Rol</label><select id="edit-rol"><option value="cliente">Cliente</option><option value="admin">Admin</option></select></div>
+        <div class="form-row"><label>Correo</label><input id="edit-correo" type="email"></div>
+      </div></div>
+      <div class="modal-footer"><button type="button" class="btn-cancel" data-close>Cancelar</button><button type="submit" class="btn-save">Guardar Cambios</button></div>
+    </form>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.nav-opt').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.nav-opt').forEach(function(b){ b.classList.remove('active'); });
+    document.querySelectorAll('.view-panel').forEach(function(p){ p.classList.remove('active'); });
+    btn.classList.add('active');
+    var target = document.getElementById(btn.getAttribute('data-view'));
+    if(target) target.classList.add('active');
+  });
+});
+
+function getEmpleados(){ try{ return JSON.parse(localStorage.getItem('esc_empleados')||'[]'); }catch(e){ return []; } }
+function saveEmpleados(list){ localStorage.setItem('esc_empleados', JSON.stringify(list)); }
+function getUsers(){ try{ return JSON.parse(localStorage.getItem('esc_users')||'[]'); }catch(e){ return []; } }
+function saveUsers(list){ localStorage.setItem('esc_users', JSON.stringify(list)); }
+function getReservas(){ try{ return JSON.parse(localStorage.getItem('esc_reservas')||'[]'); }catch(e){ return []; } }
+function saveReservas(list){ localStorage.setItem('esc_reservas', JSON.stringify(list)); }
+
+var defaultPlatillos = [
+  {id:1, codigo:'TAC-001', nombre:'Tacos al Pastor', categoria:'Tacos', descripcion:'Carne al pastor 250g, piña, cilantro y cebolla', precio:85.00, estado:'Disponible'},
+  {id:2, codigo:'TAC-002', nombre:'Tacos de Suadero', categoria:'Tacos', descripcion:'Suadero 250g con cilantro y cebolla', precio:90.00, estado:'Disponible'},
+  {id:3, codigo:'ESP-001', nombre:'Mole Poblano', categoria:'Especialidades', descripcion:'Pollo en mole poblano con arroz 300g', precio:145.00, estado:'Disponible'},
+  {id:4, codigo:'SOP-001', nombre:'Pozole Rojo', categoria:'Sopas y Caldos', descripcion:'Pozole rojo de cerdo con acompañamientos', precio:110.00, estado:'Disponible'}
+];
+function getPlatillos(){ try{ return JSON.parse(localStorage.getItem('esc_platillos')) || defaultPlatillos; }catch(e){ return defaultPlatillos; } }
+function savePlatillos(list){ localStorage.setItem('esc_platillos', JSON.stringify(list)); }
+
+// ========== CRON JOB ==========
+var defaultCierres = [
+  {dia:'mar 01 de dic', ejecucion:'01 dic 2026, 19:00', origen:'PROGRAMADO', reservas:0, activas:0, canceladas:0, puntos:0, recordatorios:0, resultado:'CORRECTO'},
+  {dia:'lun 30 de nov', ejecucion:'30 nov 2026, 19:00', origen:'PROGRAMADO', reservas:0, activas:0, canceladas:0, puntos:0, recordatorios:0, resultado:'CORRECTO'},
+  {dia:'dom 29 de nov', ejecucion:'29 nov 2026, 19:00', origen:'PROGRAMADO', reservas:0, activas:0, canceladas:0, puntos:0, recordatorios:0, resultado:'CORRECTO'}
+];
+function getCierresCron(){ try{ return JSON.parse(localStorage.getItem('esc_cron_cierres')) || defaultCierres; }catch(e){ return defaultCierres; } }
+function saveCierresCron(list){ localStorage.setItem('esc_cron_cierres', JSON.stringify(list)); }
+
+function ejecutarCronJobReservas(registrarCierre){
+  try {
+    var reservas = getReservas();
+    var ahora = new Date();
+    var canceladasCount = 0;
+    var activasCount = 0;
+    reservas.forEach(function(r){
+      if(r.estado === 'Activa' || !r.estado){
+        var fechaHoraRes = new Date(r.fecha + 'T' + (r.hora || '00:00'));
+        if(fechaHoraRes < ahora){
+          r.estado = 'Cancelada (Expirada por Cron Job)';
+          canceladasCount++;
+        } else {
+          r.estado = 'Activa';
+          activasCount++;
+        }
+      } else if (String(r.estado).indexOf('Cancelada') !== -1){
+        canceladasCount++;
+      }
+    });
+    saveReservas(reservas);
+    if(registrarCierre){
+      var cierres = getCierresCron();
+      var ahoraStr = ahora.toLocaleDateString('es-MX', {day:'2-digit', month:'short', year:'numeric'}) + ', ' + ahora.toTimeString().slice(0,5);
+      var diaStr = ahora.toLocaleDateString('es-MX', {weekday:'short', day:'2-digit', month:'short'});
+      cierres.unshift({
+        dia: diaStr, ejecucion: ahoraStr, origen: 'MANUAL',
+        reservas: reservas.length, activas: activasCount, canceladas: canceladasCount,
+        puntos: reservas.length * 50, recordatorios: activasCount, resultado: 'CORRECTO'
+      });
+      saveCierresCron(cierres);
+      alert('Cron Job ejecutado: ' + canceladasCount + ' expiradas, ' + activasCount + ' activas.');
+    }
+  } catch(e){ console.error(e); }
+}
+
+function renderRecordatoriosCron(){
+  var tb = document.getElementById('tbody-cron-recordatorios');
+  var q = (document.getElementById('filtro-recordatorios').value || '').toLowerCase().trim();
+  var activas = getReservas().filter(function(r){ return (r.estado || 'Activa') === 'Activa'; });
+  if(q){
+    activas = activas.filter(function(r){ return (r.cliente+' '+r.nombre+' '+r.telefono+' '+r.fecha+' '+r.hora).toLowerCase().indexOf(q) !== -1; });
+  }
+  if(!activas.length){
+    tb.innerHTML = '<tr><td colspan="6" style="color:#888">No hay recordatorios pendientes. Se preparan en cada cierre de las 7:00 pm para las reservaciones del día siguiente.</td></tr>';
+    return;
+  }
+  tb.innerHTML = activas.map(function(r){
+    return '<tr><td>'+r.fecha+'</td><td>'+r.hora+'</td><td>'+r.nombre+' ('+r.cliente+')</td><td>'+r.telefono+'</td><td>'+r.personas+'</td><td><span class="badge-disp badge-prog">PROGRAMADO 19:00</span></td></tr>';
+  }).join('');
+}
+
+function renderCierresCron(){
+  var tb = document.getElementById('tbody-cron-cierres');
+  var q = (document.getElementById('filtro-cierres').value || '').toLowerCase().trim();
+  var list = getCierresCron();
+  if(q){ list = list.filter(function(c){ return (c.dia+' '+c.ejecucion+' '+c.origen+' '+c.resultado).toLowerCase().indexOf(q) !== -1; }); }
+  tb.innerHTML = list.map(function(c){
+    return '<tr><td><strong>'+c.dia+'</strong></td><td>'+c.ejecucion+'</td><td><span class="badge-disp '+(c.origen==='PROGRAMADO'?'badge-prog':'badge-ok')+'">'+c.origen+'</span></td><td>'+c.reservas+'</td><td>'+c.activas+'</td><td>'+c.canceladas+'</td><td>0</td><td>'+c.puntos+'</td><td>'+c.recordatorios+'</td><td><span class="badge-disp badge-done">'+c.resultado+'</span></td></tr>';
+  }).join('');
+}
+
+// ========== TRAZABILIDAD (PROVEEDOR -> MOVIMIENTOS -> EMPLEADO QUE VENDE -> CLIENTE + FOTO) ==========
+var defaultTrazaCadena = [
+  {id:1, fecha:'2026-11-28 09:30', foto:'img/2N9G8.jpg', producto:'Carne al pastor (Lote L2411-A)', etapa:'Recepción Proveedor', proveedor:'Carnes El Norteño', movio:'Eros Ramses', vendedor:'—', cliente:'Almacén / Cámara Fría'},
+  {id:2, fecha:'2026-12-01 13:10', foto:'img/2N9G8.jpg', producto:'Carne al pastor (Lote L2411-A)', etapa:'Traslado a Cocina', proveedor:'Carnes El Norteño', movio:'Marcos Arif', vendedor:'—', cliente:'Cocina / Estación de Tacos'},
+  {id:3, fecha:'2026-12-01 14:25', foto:'img/2N9G8.jpg', producto:'Tacos al pastor (Lote L2411-A)', etapa:'Venta a Cliente', proveedor:'Carnes El Norteño', movio:'Estefania Asseneth', vendedor:'Luis Joaquin', cliente:'Carlos Alberto Mendoza'},
+  {id:4, fecha:'2026-12-01 15:05', foto:'img/6N0w5.jpg', producto:'Mole poblano (Lote L2411-B)', etapa:'Venta a Cliente', proveedor:'Abarrotes La Esquina', movio:'Eduardo Garcia', vendedor:'Carmen Barajas', cliente:'Maria Fernanda López'}
+];
+
+var sentidoTraza = 'ida';
+var fotoTrazaActual = '';
+
+document.getElementById('traza-foto-input').addEventListener('change', function(e){
+  var file = e.target.files && e.target.files[0];
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(ev){
+    var img = new Image();
+    img.onload = function(){
+      var maxSide = 480;
+      var w = img.width, h = img.height;
+      if(w > h && w > maxSide){ h = Math.round((h * maxSide) / w); w = maxSide; }
+      else if(h >= w && h > maxSide){ w = Math.round((w * maxSide) / h); h = maxSide; }
+      var canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      var ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      fotoTrazaActual = canvas.toDataURL('image/jpeg', 0.72);
+      var prev = document.getElementById('traza-foto-preview');
+      var sin = document.getElementById('traza-foto-sin');
+      prev.src = fotoTrazaActual;
+      prev.style.display = 'block';
+      sin.style.display = 'none';
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+function getTrazaCadena(){
+  try {
+    var saved = JSON.parse(localStorage.getItem('esc_traza_cadena'));
+    if(!saved || !saved.length) return defaultTrazaCadena;
+    return saved;
+  } catch(e){ return defaultTrazaCadena; }
+}
+function saveTrazaCadena(list){
+  try { localStorage.setItem('esc_traza_cadena', JSON.stringify(list)); } catch(e){ console.warn(e); }
+}
+
+document.getElementById('form-traza-mov').addEventListener('submit', function(e){
+  e.preventDefault();
+  var list = getTrazaCadena();
+  var ahora = new Date().toISOString().replace('T', ' ').slice(0, 16);
+  list.push({
+    id: Date.now(),
+    fecha: ahora,
+    foto: fotoTrazaActual || 'img/7ZsC9.jpg',
+    producto: document.getElementById('traza-producto').value.trim(),
+    etapa: document.getElementById('traza-etapa').value,
+    proveedor: document.getElementById('traza-proveedor').value.trim(),
+    movio: document.getElementById('traza-movio').value.trim(),
+    vendedor: document.getElementById('traza-vendedor').value.trim(),
+    cliente: document.getElementById('traza-cliente').value.trim()
+  });
+  saveTrazaCadena(list);
+  e.target.reset();
+  fotoTrazaActual = '';
+  document.getElementById('traza-foto-preview').style.display = 'none';
+  document.getElementById('traza-foto-preview').src = '';
+  document.getElementById('traza-foto-sin').style.display = 'block';
+  renderTrazabilidad();
+  renderHistorialGeneral();
+});
+
+function alternarDireccionTraza(){
+  sentidoTraza = sentidoTraza === 'ida' ? 'vuelta' : 'ida';
+  var btn = document.getElementById('btn-direccion-traza');
+  btn.textContent = sentidoTraza === 'ida'
+    ? '⇄ Sentido: Ida (Proveedor → Cliente)'
+    : '⇄ Sentido: Vuelta (Cliente / Venta → Proveedor)';
+  renderTrazabilidad();
+}
+
+function renderTrazabilidad(){
+  var tb = document.getElementById('tbody-traza-cadena');
+  var q = (document.getElementById('traza-filtro').value || '').toLowerCase().trim();
+  var list = getTrazaCadena().slice();
+
+  if(q){
+    list = list.filter(function(item){
+      var texto = [item.fecha, item.producto, item.etapa, item.proveedor, item.movio, item.vendedor, item.cliente].join(' ').toLowerCase();
+      return texto.indexOf(q) !== -1;
+    });
+  }
+
+  if(sentidoTraza === 'vuelta'){
+    list.reverse();
+  }
+
+  if(!list.length){
+    tb.innerHTML = '<tr><td colspan="8" style="color:#888">No hay registros que coincidan con la búsqueda. El historial completo sigue intacto.</td></tr>';
+    return;
+  }
+
+  tb.innerHTML = list.map(function(item, idx){
+    var pasoLabel = sentidoTraza === 'ida' ? ('Ida #' + (idx + 1)) : ('Vuelta #' + (idx + 1));
+    var imgSrc = item.foto || 'img/7ZsC9.jpg';
+    return '<tr>' +
+      '<td><strong>' + pasoLabel + '</strong><br><span style="color:#999;font-size:11px;">' + item.fecha + '</span></td>' +
+      '<td><img src="' + imgSrc + '" alt="' + item.producto + '" class="traza-thumb"></td>' +
+      '<td><strong>' + item.producto + '</strong></td>' +
+      '<td><span class="badge-disp badge-prog">' + item.etapa + '</span></td>' +
+      '<td>' + item.proveedor + '</td>' +
+      '<td>' + item.movio + '</td>' +
+      '<td><strong>' + item.vendedor + '</strong></td>' +
+      '<td>' + item.cliente + '</td>' +
+    '</tr>';
+  }).join('');
+}
+
+function renderHistorialGeneral(){
+  var tb = document.getElementById('tbody-historial-general');
+  var cierres = getCierresCron().map(function(c){
+    return {fecha:c.ejecucion, mod:'Cron Job', det:'Cierre ('+c.origen+') · Reservas: '+c.reservas, resp:'Sistema', est:c.resultado};
+  });
+  var traza = getTrazaCadena().map(function(t){
+    return {fecha:t.fecha, mod:'Trazabilidad', det:t.producto+' · Prov: '+t.proveedor+' · Movió: '+t.movio+' · Vendió: '+t.vendedor+' · Cliente: '+t.cliente, resp:t.vendedor !== '—' ? t.vendedor : t.movio, est:t.etapa};
+  });
+  var all = traza.concat(cierres);
+  tb.innerHTML = all.map(function(r){
+    return '<tr><td>'+r.fecha+'</td><td>'+r.mod+'</td><td>'+r.det+'</td><td>'+r.resp+'</td><td>'+r.est+'</td></tr>';
+  }).join('');
+}
+
+function exportarCSV(tipo){
+  var rows = [];
+  if(tipo === 'cron'){
+    rows.push(['Dia','Ejecucion','Origen','Reservas','Activas','Canceladas','Resultado']);
+    getCierresCron().forEach(function(c){
+      rows.push([c.dia, c.ejecucion, c.origen, c.reservas, c.activas, c.canceladas, c.resultado]);
+    });
+  } else {
+    rows.push(['Fecha','Producto','Etapa','Proveedor','Quien_Movio','Empleado_Vendio','Cliente']);
+    getTrazaCadena().forEach(function(t){
+      rows.push([t.fecha, t.producto, t.etapa, t.proveedor, t.movio, t.vendedor, t.cliente]);
+    });
+  }
+  var csv = rows.map(function(r){ return r.map(function(v){ return '"'+String(v).replace(/"/g,'""')+'"'; }).join(','); }).join('\n');
+  var blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'sabor_chingon_' + tipo + '.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ========== EMPLEADOS, PLATILLOS, USUARIOS, RESERVAS ==========
+function renderEmpleados(){
+  var tb = document.getElementById('tbody-empleados');
+  var list = getEmpleados();
+  if(!list.length){ tb.innerHTML = '<tr><td colspan="7" style="color:#666;text-align:center;">Sin empleados registrados</td></tr>'; return; }
+  tb.innerHTML = list.map(function(e){
+    return '<tr><td>'+e.id+'</td><td>'+e.nombre+'</td><td>'+e.puesto+'</td><td>'+e.telefono+'</td><td>'+e.correo+'</td><td>'+e.puntos+' pts</td><td><div class="acciones"><button type="button" class="btn-act edit" data-eid="'+e.id+'">✎</button></div></td></tr>';
+  }).join('');
+}
+
+function renderHistorialPuntos(){
+  var tb = document.getElementById('tbody-historial');
+  var emps = getEmpleados();
+  var users = getUsers();
+  var reservas = getReservas();
+  var rows = [];
+  emps.forEach(function(e){ rows.push({id:e.id, user:e.nombre, nombre:e.nombre, puntos:e.puntos||100, visita:'Empleado', estado:'Activo'}); });
+  users.forEach(function(u,i){
+    var mis = reservas.filter(function(r){ return r.cliente === u.usuario; });
+    rows.push({id:i+1, user:u.usuario, nombre:u.nombre, puntos: mis.length*50 + 100, visita: mis.length ? 'Con reservas' : 'Sin actividad', estado: u.privacidad ? 'Activo' : 'Pendiente'});
+  });
+  if(!rows.length){ tb.innerHTML = '<tr><td colspan="6" style="color:#666">Sin datos</td></tr>'; return; }
+  tb.innerHTML = rows.map(function(r){ return '<tr><td>'+r.id+'</td><td>'+r.user+'</td><td>'+r.nombre+'</td><td>'+r.puntos+'</td><td>'+r.visita+'</td><td>'+r.estado+'</td></tr>'; }).join('');
+}
+
+function renderPlatillos(){
+  var tb = document.getElementById('tbody-platillos');
+  var list = getPlatillos();
+  if(!list.length){ tb.innerHTML = '<tr><td colspan="5" style="color:#666; text-align:center;">No hay platillos registrados.</td></tr>'; return; }
+  tb.innerHTML = list.map(function(p){
+    var disp = p.estado === 'Disponible';
+    return '<tr>'+
+      '<td style="white-space:nowrap;font-size:12px;color:#bbb;">'+p.codigo+'</td>'+
+      '<td><strong>'+p.nombre+'</strong><span class="plat-sub"><span class="plat-cat">'+p.categoria+'</span>'+p.descripcion+'</span></td>'+
+      '<td style="white-space:nowrap;font-weight:600;color:#fff;">$'+parseFloat(p.precio).toFixed(2)+'</td>'+
+      '<td style="white-space:nowrap;"><span class="badge-disp '+(disp?'badge-ok':'badge-no')+'">'+p.estado+'</span></td>'+
+      '<td style="white-space:nowrap;"><div class="acciones">'+
+        '<button type="button" class="btn-act edit" data-pid="'+p.codigo+'" title="Editar">✎</button>'+
+        '<button type="button" class="btn-act inc" data-toggle="'+p.codigo+'" title="Cambiar disponibilidad">↻</button>'+
+        '<button type="button" class="btn-act del" data-pid="'+p.codigo+'" title="Eliminar">🗑</button>'+
+      '</div></td></tr>';
+  }).join('');
+}
+
+function renderUsers(){
+  var tb=document.getElementById('tbody-usuarios');
+  var list=getUsers();
+  var rows=[{sys:true,usuario:'admin',nombre:'Administrador',rol:'admin',correo:'admin@elsabor.mx',privacidad:'Sistema',activo:'Sí'},
+            {sys:true,usuario:'Cliente',nombre:'Cliente',rol:'cliente',correo:'—',privacidad:'Sistema',activo:'Sí'}]
+    .concat(list.map(function(u,i){return{sys:false,idx:i,usuario:u.usuario,nombre:u.nombre,rol:u.rol,correo:u.correo||'—',privacidad:u.privacidad?'Aceptada':'Pendiente',activo:'Sí'};}));
+  tb.innerHTML=rows.map(function(u){
+    var acts='';
+    if(!u.sys){ acts='<button type="button" class="btn-act edit" data-uid="'+u.usuario+'" title="Modificar">✎</button><button type="button" class="btn-act del" data-uid="'+u.usuario+'" title="Eliminar">🗑</button>'; }
+    return '<tr><td>'+(u.sys?'—':(u.idx+1))+'</td><td>'+u.usuario+'</td><td>'+u.nombre+'</td><td>'+u.rol+'</td><td>'+u.correo+'</td><td>'+u.privacidad+'</td><td>'+u.activo+'</td><td><div class="acciones">'+acts+'</div></td></tr>';
+  }).join('');
+}
+
+function renderReservasAdmin(){
+  var tb=document.getElementById('tbody-reservas-admin');
+  var list=getReservas().slice().sort(function(a,b){return (a.fecha+a.hora).localeCompare(b.fecha+b.hora);});
+  if(!list.length){tb.innerHTML='<tr><td colspan="9" style="color:#666">Sin reservaciones</td></tr>';return;}
+  tb.innerHTML=list.map(function(r){
+    var estColor = r.estado && r.estado.includes('Cancelada') ? '#e74c3c' : '#2ecc71';
+    return '<tr><td>'+r.id+'</td><td>'+r.cliente+'</td><td>'+r.nombre+'</td><td>'+r.telefono+'</td><td>'+r.fecha+'</td><td>'+r.hora+'</td><td>'+r.personas+'</td><td><span style="color:'+estColor+'; font-weight:600;">'+(r.estado||'Activa')+'</span></td><td><div class="acciones"><button type="button" class="btn-act del" data-rid="'+r.id+'">🗑</button></div></td></tr>';
+  }).join('');
+}
+
+document.querySelectorAll('[data-modal]').forEach(function(btn){
+  btn.addEventListener('click',function(){document.getElementById(btn.getAttribute('data-modal')).classList.add('open');});
+});
+document.querySelectorAll('[data-close]').forEach(function(btn){
+  btn.addEventListener('click',function(){btn.closest('.modal-overlay').classList.remove('open');});
+});
+document.querySelectorAll('.modal-overlay').forEach(function(ov){
+  ov.addEventListener('click',function(e){if(e.target===ov)ov.classList.remove('open');});
+});
+
+function nextId(tb){var m=0;tb.querySelectorAll('tr').forEach(function(tr){var n=parseInt(tr.cells[0].textContent,10);if(n>m)m=n;});return m+1;}
+function actInv(){return '<div class="acciones"><button type="button" class="btn-act inc">+</button><button type="button" class="btn-act dec">−</button><button type="button" class="btn-act off">⊘</button></div>';}
+function actDel(){return '<div class="acciones"><button type="button" class="btn-act edit">✎</button><button type="button" class="btn-act del">🗑</button></div>';}
+
+document.getElementById('form-empleado').addEventListener('submit', function(e){
+  e.preventDefault();
+  var f = e.target;
+  var list = getEmpleados();
+  list.push({
+    id: list.length > 0 ? Math.max.apply(null, list.map(function(x){return x.id;})) + 1 : 1,
+    nombre: f.nombre.value.trim(),
+    puesto: f.puesto.value.trim(),
+    telefono: f.telefono.value.trim(),
+    correo: f.correo.value.trim(),
+    puntos: parseInt(f.puntos.value) || 100
+  });
+  saveEmpleados(list); f.reset(); document.getElementById('modal-empleado').classList.remove('open'); renderEmpleados();
+});
+
+document.getElementById('tbody-empleados').addEventListener('click', function(e){
+  var edit = e.target.closest('.btn-act.edit');
+  if(!edit) return;
+  var eid = parseInt(edit.getAttribute('data-eid'), 10);
+  var emp = getEmpleados().find(function(x){ return x.id === eid; });
+  if(!emp) return;
+  document.getElementById('edit-emp-id').value = emp.id;
+  document.getElementById('edit-emp-nombre').value = emp.nombre;
+  document.getElementById('edit-emp-puesto').value = emp.puesto;
+  document.getElementById('edit-emp-telefono').value = emp.telefono;
+  document.getElementById('edit-emp-correo').value = emp.correo;
+  document.getElementById('edit-emp-puntos').value = emp.puntos;
+  document.getElementById('modal-editar-empleado').classList.add('open');
+});
+
+document.getElementById('form-editar-empleado').addEventListener('submit', function(e){
+  e.preventDefault();
+  var eid = parseInt(document.getElementById('edit-emp-id').value, 10);
+  var list = getEmpleados();
+  var idx = list.findIndex(function(x){ return x.id === eid; });
+  if(idx < 0) return;
+  list[idx].nombre = document.getElementById('edit-emp-nombre').value.trim();
+  list[idx].puesto = document.getElementById('edit-emp-puesto').value.trim();
+  list[idx].telefono = document.getElementById('edit-emp-telefono').value.trim();
+  list[idx].correo = document.getElementById('edit-emp-correo').value.trim();
+  list[idx].puntos = parseInt(document.getElementById('edit-emp-puntos').value) || 0;
+  saveEmpleados(list); document.getElementById('modal-editar-empleado').classList.remove('open'); renderEmpleados();
+});
+
+document.getElementById('form-platillo').addEventListener('submit', function(e){
+  e.preventDefault();
+  var f = e.target, list = getPlatillos();
+  list.push({id:list.length+1, codigo:f.codigo.value.trim(), nombre:f.nombre.value.trim(), categoria:f.categoria.value, descripcion:f.descripcion.value.trim(), precio:parseFloat(f.precio.value), estado:f.estado.value});
+  savePlatillos(list); f.reset(); document.getElementById('modal-platillo').classList.remove('open'); renderPlatillos();
+});
+
+document.getElementById('tbody-platillos').addEventListener('click', function(e){
+  var toggle = e.target.closest('[data-toggle]');
+  if(toggle){
+    var codToggle = toggle.getAttribute('data-toggle');
+    var listT = getPlatillos();
+    var itemT = listT.find(function(p){ return p.codigo === codToggle; });
+    if(itemT){ itemT.estado = itemT.estado === 'Disponible' ? 'Agotado' : 'Disponible'; savePlatillos(listT); renderPlatillos(); }
+    return;
+  }
+  var edit = e.target.closest('.btn-act.edit');
+  if(edit){
+    var cod = edit.getAttribute('data-pid');
+    var plat = getPlatillos().find(function(p){ return p.codigo === cod; });
+    if(!plat) return;
+    document.getElementById('edit-plat-codigo-orig').value = plat.codigo;
+    document.getElementById('edit-plat-codigo').value = plat.codigo;
+    document.getElementById('edit-plat-nombre').value = plat.nombre;
+    document.getElementById('edit-plat-categoria').value = plat.categoria;
+    document.getElementById('edit-plat-precio').value = plat.precio;
+    document.getElementById('edit-plat-descripcion').value = plat.descripcion;
+    document.getElementById('edit-plat-estado').value = plat.estado;
+    document.getElementById('modal-editar-platillo').classList.add('open');
+    return;
+  }
+  var btn = e.target.closest('.btn-act.del');
+  if(btn && confirm('¿Eliminar platillo?')){ var cod = btn.getAttribute('data-pid'); savePlatillos(getPlatillos().filter(function(p){return p.codigo!==cod;})); renderPlatillos(); }
+});
+
+document.getElementById('form-editar-platillo').addEventListener('submit', function(e){
+  e.preventDefault();
+  var orig = document.getElementById('edit-plat-codigo-orig').value;
+  var list = getPlatillos();
+  var idx = list.findIndex(function(p){ return p.codigo === orig; });
+  if(idx < 0) return;
+  list[idx].codigo = document.getElementById('edit-plat-codigo').value.trim();
+  list[idx].nombre = document.getElementById('edit-plat-nombre').value.trim();
+  list[idx].categoria = document.getElementById('edit-plat-categoria').value;
+  list[idx].precio = parseFloat(document.getElementById('edit-plat-precio').value);
+  list[idx].descripcion = document.getElementById('edit-plat-descripcion').value.trim();
+  list[idx].estado = document.getElementById('edit-plat-estado').value;
+  savePlatillos(list); document.getElementById('modal-editar-platillo').classList.remove('open'); renderPlatillos();
+});
+
+document.getElementById('form-inventario').addEventListener('submit',function(e){
+  e.preventDefault();var f=e.target,tb=document.getElementById('tbody-inventario'),id=nextId(tb);
+  var tr=document.createElement('tr');
+  tr.innerHTML='<td>'+id+'</td><td>'+f.sku.value+'</td><td>'+f.nombre.value+'</td><td>'+f.categoria.value+'</td><td>'+f.unidad.value+'</td><td class="stock">'+f.stock.value+'</td><td>'+f.minimo.value+'</td><td>$'+parseFloat(f.precio.value).toFixed(2)+'</td><td>'+f.ubicacion.value+'</td><td>'+f.proveedor.value+'</td><td>'+actInv()+'</td>';
+  tb.appendChild(tr);f.reset();document.getElementById('modal-inventario').classList.remove('open');
+});
+
+document.getElementById('form-proveedores').addEventListener('submit',function(e){
+  e.preventDefault();var f=e.target,tb=document.getElementById('tbody-proveedores'),id=nextId(tb);
+  var tr=document.createElement('tr');
+  tr.innerHTML='<td>'+id+'</td><td>'+f.nombre.value+'</td><td>'+f.rfc.value+'</td><td>'+f.contacto.value+'</td><td>'+f.telefono.value+'</td><td>'+f.correo.value+'</td><td>'+f.direccion.value+'</td><td>'+f.ciudad.value+'</td><td>'+f.dias.value+'</td><td>'+f.activo.value+'</td><td>'+actDel()+'</td>';
+  tb.appendChild(tr);f.reset();document.getElementById('modal-proveedores').classList.remove('open');
+});
+
+document.getElementById('form-usuario').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=e.target, usuario=f.usuario.value.trim(), list=getUsers(), lower=usuario.toLowerCase();
+  if(lower==='admin'||lower==='cliente'){alert('Usuario reservado.');return;}
+  if(list.some(function(u){return u.usuario.toLowerCase()===lower;})){alert('Ya existe.');return;}
+  list.push({usuario:usuario, nombre:f.nombre.value.trim(), password:f.password.value, rol:f.rol.value, correo:f.correo.value.trim(), privacidad:false});
+  saveUsers(list); f.reset(); document.getElementById('modal-usuario').classList.remove('open'); renderUsers();
+});
+
+document.getElementById('form-editar-usuario').addEventListener('submit',function(e){
+  e.preventDefault();
+  var orig=document.getElementById('edit-usuario-orig').value;
+  var list=getUsers();
+  var idx=list.findIndex(function(u){return u.usuario===orig;});
+  if(idx<0){alert('Usuario no encontrado');return;}
+  var nuevoUser=document.getElementById('edit-usuario').value.trim();
+  var lower=nuevoUser.toLowerCase();
+  if((lower==='admin'||lower==='cliente')&&lower!==orig.toLowerCase()){alert('Nombre de usuario reservado.');return;}
+  if(list.some(function(u,i){return i!==idx&&u.usuario.toLowerCase()===lower;})){alert('Ese usuario ya existe.');return;}
+  list[idx].usuario=nuevoUser;
+  list[idx].nombre=document.getElementById('edit-nombre').value.trim();
+  list[idx].rol=document.getElementById('edit-rol').value;
+  list[idx].correo=document.getElementById('edit-correo').value.trim();
+  var np=document.getElementById('edit-password').value;
+  if(np) list[idx].password=np;
+  saveUsers(list); document.getElementById('modal-editar-usuario').classList.remove('open'); renderUsers();
+});
+
+document.getElementById('tbody-usuarios').addEventListener('click',function(e){
+  var del=e.target.closest('.btn-act.del'), edit=e.target.closest('.btn-act.edit');
+  if(del){ if(confirm('¿Eliminar?')){ saveUsers(getUsers().filter(function(u){return u.usuario!==del.getAttribute('data-uid');})); renderUsers(); } }
+  if(edit){
+    var uid=edit.getAttribute('data-uid');
+    var u=getUsers().find(function(x){return x.usuario===uid;});
+    if(!u)return;
+    document.getElementById('edit-usuario-orig').value=u.usuario;
+    document.getElementById('edit-usuario').value=u.usuario;
+    document.getElementById('edit-nombre').value=u.nombre;
+    document.getElementById('edit-rol').value=u.rol;
+    document.getElementById('edit-correo').value=u.correo||'';
+    document.getElementById('edit-password').value='';
+    document.getElementById('modal-editar-usuario').classList.add('open');
+  }
+});
+
+document.getElementById('tbody-reservas-admin').addEventListener('click',function(e){
+  var del=e.target.closest('.btn-act.del[data-rid]');
+  if(del && confirm('¿Cancelar reservación?')){
+    var id=parseInt(del.getAttribute('data-rid'),10);
+    var list = getReservas();
+    var r = list.find(function(x){return x.id===id;});
+    if(r) r.estado = 'Cancelada por Administrador';
+    saveReservas(list); renderReservasAdmin();
+  }
+});
+
+document.getElementById('tbody-inventario').addEventListener('click',function(e){
+  var btn=e.target.closest('.btn-act');if(!btn)return;
+  var row=btn.closest('tr'),sc=row.querySelector('.stock');if(!sc)return;
+  var s=parseFloat(sc.textContent)||0;
+  if(btn.classList.contains('inc')){s=Math.round((s+1)*10)/10;sc.textContent=s;}
+  if(btn.classList.contains('dec')){s=Math.max(0,Math.round((s-1)*10)/10);sc.textContent=s;}
+  if(btn.classList.contains('off')){row.classList.toggle('disabled');}
+});
+
+document.getElementById('tbody-proveedores').addEventListener('click',function(e){
+  var del=e.target.closest('.btn-act.del');
+  if(del&&confirm('¿Borrar este proveedor?'))del.closest('tr').remove();
+});
+
+function renderTodo(){
+  renderEmpleados();
+  renderHistorialPuntos();
+  renderPlatillos();
+  renderUsers();
+  renderReservasAdmin();
+  renderRecordatoriosCron();
+  renderCierresCron();
+  renderTrazabilidad();
+  renderHistorialGeneral();
+}
+
+ejecutarCronJobReservas(false);
+renderTodo();
+</script>
+</body>
+</html>

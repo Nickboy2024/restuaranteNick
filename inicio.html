@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Sabor Chingón | Comida Mexicana</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+<header>
+  <nav>
+    <ul>
+      <li><a href="index.html" class="active">Inicio</a></li>
+      <li><a href="nostros2.html">Nosotros</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </nav>
+  <div class="brand-name">El Sabor <span>Chingón</span></div>
+  <a href="index.html"><img src="img/7ZsC9.jpg" alt="Logo" class="header-logo" width="40" height="40"></a>
+</header>
+
+<section class="inicio-logo-wrap">
+  <img src="img/7ZsC9.jpg" alt="Logo El Sabor Chingón" class="inicio-logo-img">
+</section>
+
+<div class="divider"></div>
+
+<section class="menu-section">
+  <h2>Conoce Nuestro <span>Menú</span></h2>
+  <p class="menu-sub">Recetas tradicionales preparadas cada día con ingredientes frescos.</p>
+  <div class="menu-list">
+    <div class="menu-item">
+      <img src="img/2N9G8.jpg" alt="Tacos al pastor" class="menu-thumb" width="76" height="76">
+      <div class="menu-info">
+        <div class="menu-name">Tacos al pastor</div>
+        <div class="menu-desc">Carne al pastor 250g, piña, cilantro y cebolla</div>
+      </div>
+      <div class="menu-price">$85</div>
+    </div>
+    <div class="menu-item">
+      <img src="img/r1eB7.jpg" alt="Tacos de suadero" class="menu-thumb" width="76" height="76">
+      <div class="menu-info">
+        <div class="menu-name">Tacos de suadero</div>
+        <div class="menu-desc">Suadero 250g con cilantro y cebolla</div>
+      </div>
+      <div class="menu-price">$90</div>
+    </div>
+    <div class="menu-item">
+      <img src="img/6N0w5.jpg" alt="Mole poblano" class="menu-thumb" width="76" height="76">
+      <div class="menu-info">
+        <div class="menu-name">Mole poblano</div>
+        <div class="menu-desc">Pollo en mole poblano con arroz 300g</div>
+      </div>
+      <div class="menu-price">$145</div>
+    </div>
+    <div class="menu-item">
+      <img src="img/b7L5H.jpg" alt="Pozole rojo" class="menu-thumb" width="76" height="76">
+      <div class="menu-info">
+        <div class="menu-name">Pozole rojo</div>
+        <div class="menu-desc">Pozole rojo de cerdo con acompañamientos</div>
+      </div>
+      <div class="menu-price">$110</div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  try {
+    var defaultPlatillos = [
+      {codigo:'TAC-001', nombre:'Tacos al Pastor', categoria:'Tacos', descripcion:'Carne al pastor 250g, piña, cilantro y cebolla', precio:85, estado:'Disponible'},
+      {codigo:'TAC-002', nombre:'Tacos de Suadero', categoria:'Tacos', descripcion:'Suadero 250g con cilantro y cebolla', precio:90, estado:'Disponible'},
+      {codigo:'ESP-001', nombre:'Mole Poblano', categoria:'Especialidades', descripcion:'Pollo en mole poblano con arroz 300g', precio:145, estado:'Disponible'},
+      {codigo:'SOP-001', nombre:'Pozole Rojo', categoria:'Sopas y Caldos', descripcion:'Pozole rojo de cerdo con acompañamientos', precio:110, estado:'Disponible'}
+    ];
+    var list = JSON.parse(localStorage.getItem('esc_platillos')) || defaultPlatillos;
+    var menuList = document.querySelector('.menu-list');
+    if(!menuList || !list.length) return;
+
+    var imgs = ['img/2N9G8.jpg', 'img/r1eB7.jpg', 'img/6N0w5.jpg', 'img/b7L5H.jpg', 'img/z86s2.jpg'];
+    var html = '';
+    list.forEach(function(p, idx){
+      var imgSrc = imgs[idx % imgs.length];
+      var isDisp = p.estado === 'Disponible';
+      var badgeHtml = isDisp
+        ? '<span style="display:inline-block;margin-top:4px;font-size:10px;padding:2px 6px;border-radius:4px;background:rgba(46,204,113,.15);color:#2ecc71;border:1px solid rgba(46,204,113,.35);font-weight:600;">Disponible</span>'
+        : '<span style="display:inline-block;margin-top:4px;font-size:10px;padding:2px 6px;border-radius:4px;background:rgba(231,76,60,.15);color:#e74c3c;border:1px solid rgba(231,76,60,.35);font-weight:600;">Agotado</span>';
+
+      html += '<div class="menu-item" style="' + (!isDisp ? 'opacity:0.65;' : '') + '">' +
+        '<img src="' + imgSrc + '" alt="' + p.nombre + '" class="menu-thumb" width="76" height="76">' +
+        '<div class="menu-info">' +
+          '<div class="menu-name">' + p.nombre + ' <span style="font-size:11px;color:#888;font-weight:400;">(' + p.codigo + ')</span></div>' +
+          '<div class="menu-desc">' + p.descripcion + '</div>' +
+          badgeHtml +
+        '</div>' +
+        '<div class="menu-price">$' + parseFloat(p.precio).toFixed(0) + '</div>' +
+      '</div>';
+    });
+    menuList.innerHTML = html;
+  } catch(e){ console.error(e); }
+})();
+</script>
+</body>
+</html>

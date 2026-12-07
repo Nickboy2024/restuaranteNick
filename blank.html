@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi Cuenta | El Sabor Chingón</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/login.css">
+<style>
+.client-wrap{max-width:720px;margin:0 auto;padding:30px 16px 60px;width:100%}
+.welcome-card{background:#181818;border:1px solid rgba(201,162,39,.35);border-radius:14px;padding:24px;margin-bottom:22px;text-align:center}
+.welcome-card h1{font-family:'Oswald',system-ui,sans-serif;font-size:26px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+.welcome-card h1 span{color:#c41e3a}
+.welcome-card p{font-size:13px;color:#bbb;margin-bottom:14px}
+.btn-logout{display:inline-block;padding:8px 18px;border-radius:8px;border:1px solid #c41e3a;background:transparent;color:#ff8a9b;font-family:'Oswald',system-ui,sans-serif;font-size:13px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn-logout:hover{background:#c41e3a;color:#fff}
+.priv-box{background:#181818;border:1px solid rgba(201,162,39,.45);border-radius:14px;padding:22px;margin-bottom:22px}
+.priv-box h2{font-family:'Oswald',system-ui,sans-serif;font-size:18px;color:#c9a227;text-transform:uppercase;margin-bottom:10px}
+.priv-box p{font-size:12px;color:#ccc;line-height:1.6;margin-bottom:14px}
+.priv-box a{color:#c9a227}
+.res-card{background:#181818;border:1px solid rgba(201,162,39,.35);border-radius:14px;padding:22px;margin-bottom:22px}
+.res-card h2{font-family:'Oswald',system-ui,sans-serif;font-size:20px;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
+.res-card h2 span{color:#c41e3a}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.res-row{margin-bottom:12px}
+.res-row label{display:block;font-size:12px;color:#ccc;margin-bottom:5px}
+.res-row input,.res-row select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #333;background:#0f0f0f;color:#fff;font-family:'Poppins',sans-serif;font-size:13px}
+.res-row input:focus,.res-row select:focus{outline:none;border-color:#c9a227}
+.btn-res{padding:11px 22px;border:none;border-radius:8px;background:#c41e3a;color:#fff;font-family:'Oswald',system-ui,sans-serif;font-size:14px;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+.btn-res:hover{background:#a3172f}
+.msg-ok{display:none;background:rgba(46,204,113,.15);border:1px solid #2ecc71;color:#7ef0ad;font-size:12px;padding:10px 12px;border-radius:8px;margin-bottom:14px}
+.res-list{margin-top:18px}
+.res-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#121212;border:1px solid #2a2a2a;border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:13px}
+.res-item .meta{color:#999;font-size:12px;margin-top:2px}
+.btn-cancel-res{padding:6px 12px;border-radius:6px;border:1px solid #c41e3a;background:transparent;color:#ff8a9b;font-size:12px;cursor:pointer}
+.btn-cancel-res:hover{background:#c41e3a;color:#fff}
+@media(max-width:520px){.res-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<nav><ul>
+<li><a href="index.html">Inicio</a></li>
+<li><a href="nostros2.html">Nosotros</a></li>
+<li><a href="login.html" class="active">Login</a></li>
+</ul></nav>
+<div class="brand-name">El Sabor <span>Chingón</span></div>
+<a href="index.html"><img src="img/7ZsC9.jpg" alt="Logo" class="header-logo" width="40" height="40"></a>
+</header>
+<div class="client-wrap">
+<div class="welcome-card">
+<h1>Bienvenido, <span id="userName">Cliente</span></h1>
+<p>Has iniciado sesión en El Sabor Chingón.</p>
+<a href="login.html" class="btn-logout" id="logoutBtn">Cerrar sesión</a>
+</div>
+
+<div class="priv-box" id="privBox" style="display:none">
+<h2>Aviso de Privacidad</h2>
+<p>Para completar tu registro y usar el sistema de reservaciones, acepta nuestra <a href="privacidad.html" target="_blank">Política de Privacidad</a>.</p>
+<div class="check-row"><input type="checkbox" id="aceptoPriv"><label for="aceptoPriv">Acepto la Política de Privacidad</label></div>
+<br>
+<button type="button" class="btn-save" id="btnGuardarPriv">Guardar preferencia</button>
+</div>
+
+<div class="res-card">
+<h2>Reservar <span>Mesa</span></h2>
+<div class="msg-ok" id="resMsg">¡Reservación registrada con éxito!</div>
+<form id="formReserva">
+<div class="res-grid">
+<div class="res-row"><label for="resNombre">Nombre de quien reserva</label><input id="resNombre" required placeholder="Tu nombre completo"></div>
+<div class="res-row"><label for="resTel">Teléfono</label><input id="resTel" type="tel" required placeholder="ej. 55 1234 5678"></div>
+<div class="res-row"><label for="resFecha">Fecha</label><input id="resFecha" type="date" required></div>
+<div class="res-row"><label for="resHora">Hora</label><input id="resHora" type="time" required></div>
+<div class="res-row"><label for="resPersonas">Número de personas</label><select id="resPersonas"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+</div>
+<button type="submit" class="btn-res">Confirmar reservación</button>
+</form>
+
+<div class="res-list">
+<h3 style="font-family:'Oswald',sans-serif;font-size:15px;color:#c9a227;text-transform:uppercase;margin-bottom:10px">Mis reservaciones</h3>
+<div id="listaReservas"></div>
+</div>
+</div>
+</div>
+
+<script>
+var u = sessionStorage.getItem('esc_user') || 'Cliente';
+var priv = sessionStorage.getItem('esc_priv') === '1';
+document.getElementById('userName').textContent = u;
+
+function getUsers(){ try{ return JSON.parse(localStorage.getItem('esc_users')||'[]'); }catch(e){ return []; } }
+function saveUsers(l){ localStorage.setItem('esc_users', JSON.stringify(l)); }
+function getReservas(){ try{ return JSON.parse(localStorage.getItem('esc_reservas')||'[]'); }catch(e){ return []; } }
+function saveReservas(l){ localStorage.setItem('esc_reservas', JSON.stringify(l)); }
+
+var foundUser = getUsers().find(function(x){ return x.usuario === u; });
+if(foundUser && foundUser.nombre) document.getElementById('resNombre').value = foundUser.nombre;
+if(!priv && u !== 'Cliente'){ document.getElementById('privBox').style.display = 'block'; }
+
+document.getElementById('btnGuardarPriv').addEventListener('click', function(){
+  if(!document.getElementById('aceptoPriv').checked){ alert('Marca la casilla para aceptar.'); return; }
+  sessionStorage.setItem('esc_priv', '1');
+  var list = getUsers();
+  list.forEach(function(x){ if(x.usuario === u) x.privacidad = true; });
+  saveUsers(list);
+  document.getElementById('privBox').style.display = 'none';
+});
+
+document.getElementById('logoutBtn').addEventListener('click', function(){
+  sessionStorage.removeItem('esc_user');
+  sessionStorage.removeItem('esc_role');
+  sessionStorage.removeItem('esc_priv');
+});
+
+var hoy = new Date().toISOString().split('T')[0];
+document.getElementById('resFecha').setAttribute('min', hoy);
+document.getElementById('resFecha').value = hoy;
+
+function renderReservas(){
+  var cont = document.getElementById('listaReservas');
+  var todas = getReservas();
+  var mias = todas.filter(function(r){ return r.cliente === u; });
+  if(!mias.length){ cont.innerHTML = '<p style="color:#888;font-size:12px">Aún no tienes reservaciones.</p>'; return; }
+  cont.innerHTML = mias.map(function(r){
+    var estColor = r.estado && r.estado.includes('Cancelada') ? '#e74c3c' : '#2ecc71';
+    return '<div class="res-item"><div><strong>' + r.nombre + '</strong> — ' + r.personas + ' persona(s) · <span style="color:' + estColor + ';font-weight:600;">' + (r.estado || 'Activa') + '</span><div class="meta">Fecha: ' + r.fecha + ' · Hora: ' + r.hora + ' · Tel: ' + r.telefono + '</div></div><button type="button" class="btn-cancel-res" data-id="' + r.id + '">Cancelar</button></div>';
+  }).join('');
+}
+
+document.getElementById('formReserva').addEventListener('submit', function(e){
+  e.preventDefault();
+  var nombre = document.getElementById('resNombre').value.trim();
+  var tel = document.getElementById('resTel').value.trim();
+  var fecha = document.getElementById('resFecha').value;
+  var hora = document.getElementById('resHora').value;
+  var personas = document.getElementById('resPersonas').value;
+  if(!fecha || !hora) return;
+  var list = getReservas();
+  list.push({id: Date.now(), cliente: u, nombre: nombre, telefono: tel, fecha: fecha, hora: hora, personas: personas, estado: 'Activa'});
+  saveReservas(list);
+  document.getElementById('resMsg').style.display = 'block';
+  renderReservas();
+});
+
+document.getElementById('listaReservas').addEventListener('click', function(e){
+  var btn = e.target.closest('.btn-cancel-res');
+  if(!btn) return;
+  var id = parseInt(btn.getAttribute('data-id'), 10);
+  if(confirm('¿Cancelar esta reservación?')){
+    var list = getReservas();
+    var r = list.find(function(x){ return x.id === id; });
+    if(r) r.estado = 'Cancelada por Cliente';
+    saveReservas(list);
+    renderReservas();
+  }
+});
+
+renderReservas();
+</script>
+</body>
+</html>

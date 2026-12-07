@@ -1,0 +1,55 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',system-ui,sans-serif;background:#0f0f0f;color:#f5f5f5;min-height:100vh}
+header{position:sticky;top:0;background:#0f0f0f;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+header::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,rgba(196,30,58,.45) 50%,transparent)}
+.brand-name{position:absolute;left:50%;transform:translateX(-50%);font-family:'Oswald',system-ui,sans-serif;font-size:15px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#f0f0f0;white-space:nowrap}
+.brand-name span{color:#c41e3a}
+nav ul{list-style:none;display:flex;gap:12px;flex-wrap:wrap}
+nav a{text-decoration:none;color:#f0f0f0;font-family:'Oswald',system-ui,sans-serif;font-weight:600;font-size:13px;letter-spacing:1px;text-transform:uppercase;padding:5px 10px}
+nav a:hover,nav a.active{color:#c41e3a}
+.header-logo{height:40px;width:40px;border-radius:6px;object-fit:cover}
+.inv-page{max-width:1200px;margin:0 auto;padding:28px 16px 60px}
+.user-box{background:#1a1a1a;border:1px solid #333;border-radius:10px;padding:12px 16px;display:inline-block}
+.user-box .label{font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px}
+.user-box .name{font-family:'Oswald',system-ui,sans-serif;font-size:15px;margin-top:4px}
+.user-box a{font-size:12px;color:#c41e3a;text-decoration:none;display:block;margin-top:6px}
+.admin-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:24px}
+.section-card{background:#141414;border:1px solid #2a2a2a;border-radius:12px;padding:18px;margin-bottom:28px;overflow-x:auto}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.section-head h2{font-family:'Oswald',system-ui,sans-serif;font-size:20px;letter-spacing:1.5px;text-transform:uppercase}
+.btn-nuevo{background:#c41e3a;color:#fff;border:none;border-radius:8px;padding:8px 16px;font-family:'Oswald',system-ui,sans-serif;font-size:13px;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+.btn-nuevo:hover{background:#a01830}
+.btn-user{background:#1a1a1a;color:#c9a227;border:1px solid #c9a227;border-radius:8px;padding:8px 16px;font-family:'Oswald',system-ui,sans-serif;font-size:13px;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+.btn-user:hover{background:rgba(201,162,39,.15)}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:900px}
+th{background:#1c1c1c;color:#c41e3a;font-family:'Oswald',system-ui,sans-serif;letter-spacing:.4px;text-transform:uppercase;padding:10px 8px;text-align:left;border-bottom:2px solid rgba(196,30,58,.4);white-space:nowrap}
+td{padding:10px 8px;border-bottom:1px solid #222;color:#ccc;white-space:nowrap;vertical-align:middle}
+tr:hover td{background:#1a1a1a}
+tr.disabled td{opacity:.45;text-decoration:line-through}
+.acciones{display:flex;gap:6px}
+.btn-act{width:30px;height:30px;border-radius:6px;border:1px solid #333;background:#1a1a1a;color:#f0f0f0;cursor:pointer;font-size:14px}
+.btn-act:hover{border-color:#c41e3a}
+.btn-act.inc{color:#5dd879}.btn-act.dec{color:#ffc107}.btn-act.off{color:#999}.btn-act.edit{color:#6cb6ff}.btn-act.del{color:#c41e3a}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:1000;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.open{display:flex}
+.modal{background:#1a1a1a;border:1px solid rgba(196,30,58,.4);border-radius:14px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid #2a2a2a}
+.modal-header h3{font-family:'Oswald',system-ui,sans-serif;font-size:18px;letter-spacing:1px;text-transform:uppercase}
+.modal-header h3 span{color:#c41e3a}
+.modal-close{background:transparent;border:none;color:#999;font-size:22px;cursor:pointer}
+.modal-close:hover{color:#c41e3a}
+.modal-body{padding:20px}
+.form-row{margin-bottom:14px}
+.form-row label{display:block;font-size:11px;color:#aaa;margin-bottom:5px;font-family:'Oswald',system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase}
+.form-row input,.form-row select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #333;background:#111;color:#f5f5f5;font-size:14px;outline:none}
+.form-row input:focus,.form-row select:focus{border-color:#c41e3a}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal-footer{padding:14px 20px 20px;display:flex;gap:10px;justify-content:flex-end}
+.btn-cancel{background:#2a2a2a;color:#ccc;border:1px solid #444;border-radius:8px;padding:10px 18px;font-family:'Oswald',system-ui,sans-serif;font-size:13px;text-transform:uppercase;cursor:pointer}
+.btn-save{background:#c41e3a;color:#fff;border:none;border-radius:8px;padding:10px 18px;font-family:'Oswald',system-ui,sans-serif;font-size:13px;text-transform:uppercase;cursor:pointer}
+.btn-save:hover{background:#a01830}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}}
+@media(min-width:769px){
+header{padding:10px 30px}.brand-name{font-size:22px}nav ul{gap:28px}nav a{font-size:15px}.header-logo{height:48px;width:48px}
+.inv-page{padding:36px 20px 80px}table{font-size:13px}
+}

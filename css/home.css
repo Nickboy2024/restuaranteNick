@@ -1,0 +1,242 @@
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', system-ui, sans-serif;
+  background: #0f0f0f;
+  color: #f5f5f5;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ========== HEADER & NAVEGACIÓN ========== */
+header {
+  position: sticky;
+  top: 0;
+  background: #0f0f0f;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.5) 50%, transparent);
+}
+
+.brand-name {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Oswald', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #f0f0f0;
+  white-space: nowrap;
+}
+
+.brand-name span {
+  color: #c41e3a;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #f0f0f0;
+  font-family: 'Oswald', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  transition: color 0.2s ease;
+}
+
+nav a:hover,
+nav a.active {
+  color: #c41e3a;
+}
+
+.header-logo {
+  height: 38px;
+  width: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #c41e3a;
+}
+
+/* ========== LOGO PRINCIPAL CENTRADO (HERO) ========== */
+.inicio-logo-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 34px 16px 36px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.inicio-logo-img {
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  border: 3px solid #c9a227;
+  box-shadow: 0 0 36px rgba(196, 30, 58, 0.35), 0 14px 32px rgba(0, 0, 0, 0.65);
+}
+
+.divider {
+  height: 2px;
+  max-width: 900px;
+  margin: 0 auto;
+  background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.35) 50%, transparent);
+}
+
+/* ========== SECCIÓN MENÚ ========== */
+.menu-section {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 36px 14px 60px;
+}
+
+.menu-section h2 {
+  font-family: 'Oswald', system-ui, sans-serif;
+  font-size: 24px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.menu-section h2 span {
+  color: #c41e3a;
+}
+
+.menu-sub {
+  text-align: center;
+  color: #999;
+  font-size: 13px;
+  margin-bottom: 28px;
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #181818;
+  border: 1px solid rgba(201, 162, 39, 0.22);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.menu-thumb {
+  width: 76px;
+  height: 76px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(201, 162, 39, 0.3);
+}
+
+.menu-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.menu-name {
+  font-family: 'Oswald', system-ui, sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.8px;
+  color: #f5f5f5;
+}
+
+.menu-desc {
+  font-size: 12px;
+  color: #aaa;
+  margin-top: 3px;
+  line-height: 1.4;
+}
+
+.menu-price {
+  font-family: 'Oswald', system-ui, sans-serif;
+  font-size: 18px;
+  color: #c9a227;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ========== ADAPTACIÓN RESPONSIVA (PANTALLAS GRANDES) ========== */
+@media (min-width: 769px) {
+  header {
+    padding: 10px 30px;
+  }
+  .brand-name {
+    font-size: 22px;
+    letter-spacing: 2px;
+  }
+  nav ul {
+    gap: 28px;
+  }
+  nav a {
+    font-size: 15px;
+    padding: 6px 14px;
+  }
+  .header-logo {
+    height: 48px;
+    width: 48px;
+  }
+  .inicio-logo-wrap {
+    padding: 44px 20px 44px;
+  }
+  .inicio-logo-img {
+    width: 280px;
+    height: 280px;
+  }
+  .menu-section {
+    padding: 48px 20px 70px;
+  }
+  .menu-section h2 {
+    font-size: 32px;
+  }
+  .menu-item {
+    padding: 16px 20px;
+    gap: 20px;
+  }
+  .menu-thumb {
+    width: 104px;
+    height: 104px;
+  }
+  .menu-name {
+    font-size: 19px;
+  }
+  .menu-desc {
+    font-size: 14px;
+  }
+  .menu-price {
+    font-size: 22px;
+  }
+}
